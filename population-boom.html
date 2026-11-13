@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Population boom</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101114;
+      --panel: #181a20;
+      --border: #2c3038;
+      --text: #ececec;
+      --muted: #a4a4ad;
+      --gold: #e2b657;
+      --blue: #7eb6ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body, h1, p, figure { margin: 0; }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      background: var(--bg);
+      color: var(--text);
+      overflow: auto;
+    }
+
+    .app {
+      height: 100%;
+      min-height: 640px;
+      display: grid;
+      grid-template-rows: auto auto minmax(240px, 1fr) minmax(170px, 30vh);
+      gap: 12px;
+      padding: 16px 18px 18px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 18px 28px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 650;
+      letter-spacing: -0.03em;
+    }
+
+    .equation {
+      font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+      font-size: 20px;
+      padding-top: 2px;
+    }
+
+    .equation sub { font-size: 0.65em; }
+
+    .lede {
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 6px;
+      max-width: 520px;
+    }
+
+    .step {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      color: #d7d7de;
+      padding-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .regime { text-align: right; max-width: 460px; }
+
+    .regime-title {
+      font-size: 18px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+      color: var(--gold);
+    }
+
+    .regime-detail {
+      color: #c4c4cc;
+      font-size: 13px;
+      padding-top: 4px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 12px 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="range"] { width: 168px; accent-color: var(--gold); }
+
+    input[type="number"] {
+      width: 84px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid #3a3e48;
+      border-radius: 7px;
+      padding: 6px 8px;
+      font: inherit;
+      font-variant-numeric: tabular-nums;
+    }
+
+    output {
+      min-width: 2.5ch;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+    }
+
+    .presets, .transport {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    button {
+      font: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: #22252c;
+      border: 1px solid #3a3e48;
+      border-radius: 8px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+
+    button:hover { border-color: #6d7280; }
+
+    button.on, button.primary {
+      background: #f3efe4;
+      color: #161616;
+      border-color: #f3efe4;
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: #d5d5dc;
+      cursor: pointer;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.9fr);
+      gap: 12px;
+      min-height: 0;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-height: 0;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      gap: 8px;
+      padding: 10px 12px 12px;
+    }
+
+    .caption {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .caption-row {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      align-items: baseline;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .caption-row strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .meter {
+      height: 8px;
+      background: #2a2d34;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .meter div {
+      height: 100%;
+      width: 0;
+      background: var(--gold);
+    }
+
+    .plot {
+      position: relative;
+      min-height: 0;
+      height: 100%;
+    }
+
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    #bifurcation { cursor: ew-resize; }
+
+    @media (max-width: 860px) {
+      .app {
+        height: auto;
+        grid-template-rows: auto auto auto auto;
+      }
+
+      .regime { text-align: left; }
+
+      .stage { grid-template-columns: 1fr; }
+
+      .plot { height: 260px; }
+
+      .bifur .plot { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Population boom</h1>
+        <p class="equation">x<sub>n+1</sub> = r · x<sub>n</sub> · (1 − x<sub>n</sub>)</p>
+        <p class="lede">x is the population as a fraction of carrying capacity. r is how hard it grows when scarce, and how hard it gets crowded near the limit.</p>
+        <p class="step" id="stepLine"></p>
+      </div>
+      <div class="regime" aria-live="polite">
+        <div class="regime-title" id="regimeTitle"></div>
+        <p class="regime-detail" id="regimeDetail"></p>
+      </div>
+    </header>
+
+    <section class="controls">
+      <label class="field">
+        Growth rate r
+        <span class="field-row">
+          <input id="rRange" type="range" min="0" max="4" step="0.001" value="3.2" />
+          <input id="rNum" type="number" min="0" max="4" step="0.001" value="3.2" />
+        </span>
+      </label>
+      <label class="field">
+        Starting population x₀
+        <span class="field-row">
+          <input id="x0Range" type="range" min="0" max="1" step="0.001" value="0.2" />
+          <input id="x0Num" type="number" min="0" max="1" step="0.001" value="0.2" />
+        </span>
+      </label>
+      <label class="field">
+        Generations
+        <span class="field-row">
+          <input id="genRange" type="range" min="20" max="300" step="1" value="80" />
+          <output id="genOut" for="genRange">80</output>
+        </span>
+      </label>
+      <label class="field">
+        Speed
+        <span class="field-row">
+          <input id="speedRange" type="range" min="0" max="100" step="1" value="45" />
+        </span>
+      </label>
+      <div class="presets" id="presets"></div>
+      <div class="transport">
+        <button type="button" class="primary" id="playBtn">Replay</button>
+        <button type="button" id="stepBtn">Step</button>
+        <label class="check">
+          <input id="compare" type="checkbox" />
+          Nearby start
+        </label>
+      </div>
+    </section>
+
+    <div class="stage">
+      <figure class="panel">
+        <div class="caption">
+          <div class="caption-row">
+            <strong>Population by generation</strong>
+            <span id="seriesMeta"></span>
+          </div>
+          <div class="meter" title="Share of carrying capacity"><div id="meterFill"></div></div>
+        </div>
+        <div class="plot" id="seriesPlot"><canvas id="series"></canvas></div>
+      </figure>
+      <figure class="panel">
+        <div class="caption">
+          <div class="caption-row">
+            <strong>Cobweb</strong>
+            <span>Blue is the next generation. Gray is “same as now.”</span>
+          </div>
+        </div>
+        <div class="plot" id="cobwebPlot"><canvas id="cobweb"></canvas></div>
+      </figure>
+    </div>
+
+    <figure class="panel bifur">
+      <div class="caption">
+        <div class="caption-row">
+          <strong>Where the population ends up</strong>
+          <span>Each column is a growth rate. Drag to set r.</span>
+        </div>
+      </div>
+      <div class="plot" id="bifurPlot"><canvas id="bifurcation"></canvas></div>
+    </figure>
+  </div>
+
+  <script>
+    const PAD = {
+      series: { l: 44, t: 12, r: 12, b: 26 },
+      cobweb: { l: 44, t: 12, r: 12, b: 26 },
+      bifur: { l: 44, t: 10, r: 12, b: 26 },
+    };
+
+    const presets = [
+      { name: "Die out", r: 0.8, x0: 0.5 },
+      { name: "Settle", r: 2.7, x0: 0.2 },
+      { name: "Boom-bust", r: 3.2, x0: 0.2 },
+      { name: "Four-cycle", r: 3.5, x0: 0.2 },
+      { name: "Chaos", r: 3.8, x0: 0.2 },
+      { name: "Period 3", r: 3.84, x0: 0.2 },
+      { name: "r = 4", r: 4, x0: 0.2 },
+    ];
+
+    const rRange = document.getElementById("rRange");
+    const rNum = document.getElementById("rNum");
+    const x0Range = document.getElementById("x0Range");
+    const x0Num = document.getElementById("x0Num");
+    const genRange = document.getElementById("genRange");
+    const genOut = document.getElementById("genOut");
+    const speedRange = document.getElementById("speedRange");
+    const compareInput = document.getElementById("compare");
+    const playBtn = document.getElementById("playBtn");
+    const stepBtn = document.getElementById("stepBtn");
+    const stepLine = document.getElementById("stepLine");
+    const regimeTitle = document.getElementById("regimeTitle");
+    const regimeDetail = document.getElementById("regimeDetail");
+    const seriesMeta = document.getElementById("seriesMeta");
+    const meterFill = document.getElementById("meterFill");
+    const seriesCanvas = document.getElementById("series");
+    const cobwebCanvas = document.getElementById("cobweb");
+    const bifurCanvas = document.getElementById("bifurcation");
+
+    const state = {
+      playing: false,
+      shown: Number(genRange.value),
+    };
+
+    let model = null;
+    let bifurImage = null;
+    let bifurDirty = true;
+    let rafDraw = false;
+    let lastT = 0;
+    let acc = 0;
+    let draggingBifur = false;
+
+    function clamp(v, lo, hi) {
+      if (v < lo) return lo;
+      if (v > hi) return hi;
+      return v;
+    }
+
+    function next(x, r) {
+      const y = r * x * (1 - x);
+      if (!Number.isFinite(y)) return y;
+      if (r > 4) return y;
+      if (y < 0) return 0;
+      if (y > 1) return 1;
+      return y;
+    }
+
+    function iterate(x0, r, n) {
+      const xs = new Array(n + 1);
+      let x = x0;
+      xs[0] = x;
+      for (let i = 1; i <= n; i++) {
+        x = next(x, r);
+        xs[i] = x;
+      }
+      return xs;
+    }
+
+    function distinctLevels(values) {
+      const levels = [];
+      for (const v of values) {
+        let known = false;
+        for (const level of levels) {
+          if (Math.abs(level - v) < 0.002) known = true;
+        }
+        if (!known) levels.push(v);
+      }
+      levels.sort((a, b) => a - b);
+      return levels;
+    }
+
+    function classify(r, x0) {
+      let x = x0;
+      for (let i = 0; i < 8000; i++) {
+        x = next(x, r);
+        if (!Number.isFinite(x)) return { kind: "diverges", points: [] };
+      }
+
+      const tail = [];
+      for (let i = 0; i < 96; i++) {
+        x = next(x, r);
+        if (!Number.isFinite(x)) return { kind: "diverges", points: [] };
+        tail.push(x);
+      }
+
+      const lo = Math.min(...tail);
+      const hi = Math.max(...tail);
+      if (hi < 0.02) return { kind: "extinct", points: [0] };
+      if (hi - lo < 0.008) return { kind: "stable", points: [(lo + hi) / 2] };
+
+      const start = tail[tail.length - 1];
+      const points = [start];
+      let period = 0;
+      x = start;
+      for (let p = 1; p <= 64; p++) {
+        x = next(x, r);
+        if (!Number.isFinite(x)) return { kind: "diverges", points: [] };
+        if (Math.abs(x - start) < 0.0005) {
+          period = p;
+          break;
+        }
+        points.push(x);
+      }
+      if (!period) return { kind: "chaos", points: [] };
+
+      let cursor = start;
+      for (let lap = 0; lap < 2; lap++) {
+        for (let i = 0; i < period; i++) {
+          cursor = next(cursor, r);
+          const expected = points[(i + 1) % period];
+          if (Math.abs(cursor - expected) > 0.005) return { kind: "chaos", points: [] };
+        }
+      }
+
+      const levels = distinctLevels(points);
+      if (levels.length === 1 && levels[0] < 0.02) return { kind: "extinct", points: levels };
+      if (levels.length === 1) return { kind: "stable", points: levels };
+      return { kind: "cycle", points: levels };
+    }
+
+    function pct(v) {
+      return (v * 100).toFixed(1) + "%";
+    }
+
+    function describe(found) {
+      if (found.kind === "diverges") {
+        return {
+          title: "Diverges",
+          detail: "The population leaves the range this map can hold.",
+        };
+      }
+      if (found.kind === "extinct") {
+        return {
+          title: "Extinction",
+          detail: "Each generation shrinks. The population dies out.",
+        };
+      }
+      if (found.kind === "stable") {
+        return {
+          title: "Stable",
+          detail: "Settles near " + pct(found.points[0]) + " of carrying capacity.",
+        };
+      }
+      if (found.kind === "cycle") {
+        const n = found.points.length;
+        const low = pct(found.points[0]);
+        const high = pct(found.points[n - 1]);
+        if (n === 2) {
+          return {
+            title: "Boom and bust",
+            detail: "Alternates between " + low + " and " + high + " of capacity.",
+          };
+        }
+        return {
+          title: "Period " + n,
+          detail: "Repeats every " + n + " generations, from " + low + " to " + high + " of capacity.",
+        };
+      }
+      return {
+        title: "Chaos",
+        detail: "The population never repeats. A tiny change in the start ends far away.",
+      };
+    }
+
+    function attractorSamples(r, x0) {
+      let x = x0;
+      const pts = [];
+      for (let i = 0; i < 600; i++) x = next(x, r);
+      for (let i = 0; i < 80; i++) {
+        x = next(x, r);
+        if (Number.isFinite(x)) pts.push(x);
+      }
+      return pts;
+    }
+
+    function readParams() {
+      const rRaw = Number(rNum.value);
+      const xRaw = Number(x0Num.value);
+      const r = Number.isFinite(rRaw) ? clamp(rRaw, 0, 4) : clamp(Number(rRange.value), 0, 4);
+      const x0 = Number.isFinite(xRaw) ? clamp(xRaw, 0, 1) : clamp(Number(x0Range.value), 0, 1);
+      const generations = clamp(Math.round(Number(genRange.value)), 20, 300);
+      let xAlt = x0 + 0.001;
+      if (xAlt > 1) xAlt = x0 - 0.001;
+      return {
+        r,
+        x0,
+        xAlt,
+        generations,
+        compare: compareInput.checked,
+      };
+    }
+
+    function recompute() {
+      const p = readParams();
+      const found = classify(p.r, p.x0);
+      model = {
+        r: p.r,
+        x0: p.x0,
+        xAlt: p.xAlt,
+        generations: p.generations,
+        compare: p.compare,
+        xs: iterate(p.x0, p.r, p.generations),
+        xs2: iterate(p.xAlt, p.r, p.generations),
+        regime: found,
+        description: describe(found),
+        attractor: attractorSamples(p.r, p.x0),
+      };
+      if (state.shown > model.generations) state.shown = model.generations;
+      regimeTitle.textContent = model.description.title;
+      regimeDetail.textContent = model.description.detail;
+      genOut.textContent = String(model.generations);
+      syncPresets();
+      bifurDirty = true;
+    }
+
+    function syncPresets() {
+      const buttons = document.querySelectorAll("#presets button");
+      buttons.forEach((btn) => {
+        const r = Number(btn.dataset.r);
+        const x0 = Number(btn.dataset.x0);
+        const on = Math.abs(model.r - r) < 0.0006 && Math.abs(model.x0 - x0) < 0.0006;
+        btn.classList.toggle("on", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    function onParamsChanged() {
+      state.playing = false;
+      lastT = 0;
+      acc = 0;
+      recompute();
+      state.shown = model.generations;
+      updatePlayButton();
+      requestDraw();
+    }
+
+    function snapNumber(input, value, digits) {
+      input.value = value.toFixed(digits);
+    }
+
+    function assignR(value) {
+      const snapped = Math.round(clamp(value, 0, 4) * 1000) / 1000;
+      rRange.value = String(snapped);
+      snapNumber(rNum, snapped, 3);
+      onParamsChanged();
+    }
+
+    function assignX0(value) {
+      const snapped = Math.round(clamp(value, 0, 1) * 1000) / 1000;
+      x0Range.value = String(snapped);
+      snapNumber(x0Num, snapped, 3);
+      onParamsChanged();
+    }
+
+    function updatePlayButton() {
+      playBtn.classList.toggle("primary", !state.playing);
+      if (state.playing) {
+        playBtn.textContent = "Pause";
+        return;
+      }
+      if (state.shown >= model.generations) {
+        playBtn.textContent = "Replay";
+        return;
+      }
+      playBtn.textContent = "Play";
+    }
+
+    function togglePlay() {
+      if (state.playing) {
+        state.playing = false;
+        updatePlayButton();
+        return;
+      }
+      if (state.shown >= model.generations) state.shown = 0;
+      state.playing = true;
+      lastT = 0;
+      acc = 0;
+      updatePlayButton();
+      requestDraw();
+    }
+
+    function stepOnce() {
+      state.playing = false;
+      lastT = 0;
+      acc = 0;
+      if (state.shown >= model.generations) state.shown = 0;
+      if (state.shown < model.generations) state.shown += 1;
+      updatePlayButton();
+      requestDraw();
+    }
+
+    function msPerStep() {
+      const t = clamp(Number(speedRange.value) / 100, 0, 1);
+      return 240 * Math.pow(0.045, t);
+    }
+
+    function sub(n) {
+      const digits = "₀₁₂₃₄₅₆₇₈₉";
+      return String(n).replace(/[0-9]/g, (d) => digits[Number(d)]);
+    }
+
+    function fmtX(v) {
+      if (!Number.isFinite(v)) return "diverged";
+      if (Math.abs(v) >= 1000) return v.toExponential(2);
+      return v.toFixed(4);
+    }
+
+    function updateHud() {
+      const head = clamp(state.shown, 0, model.generations);
+      const x = model.xs[head];
+      const share = Number.isFinite(x) ? clamp(x, 0, 1) : 0;
+      meterFill.style.width = (share * 100).toFixed(2) + "%";
+
+      let meta = "generation " + head + " of " + model.generations;
+      if (Number.isFinite(x)) meta += " · " + pct(x) + " of capacity";
+      if (model.compare) {
+        const other = model.xs2[head];
+        if (Number.isFinite(x) && Number.isFinite(other)) {
+          meta += " · nearby start differs by " + Math.abs(x - other).toFixed(4);
+        }
+      }
+      seriesMeta.textContent = meta;
+
+      if (head === 0) {
+        stepLine.textContent = "x" + sub(0) + " = " + fmtX(model.xs[0]);
+        return;
+      }
+      const prev = model.xs[head - 1];
+      stepLine.textContent =
+        "x" + sub(head) +
+        " = " + model.r.toFixed(3) +
+        " × " + fmtX(prev) +
+        " × (1 − " + fmtX(prev) +
+        ") = " + fmtX(model.xs[head]);
+    }
+
+    function setupCanvas(canvas) {
+      const css = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(css.width * dpr));
+      const h = Math.max(1, Math.round(css.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      return { ctx, w, h, dpr };
+    }
+
+    function plotBox(w, h, dpr, pad) {
+      const left = pad.l * dpr;
+      const top = pad.t * dpr;
+      const right = w - pad.r * dpr;
+      const bottom = h - pad.b * dpr;
+      return {
+        left,
+        top,
+        right,
+        bottom,
+        width: Math.max(1, right - left),
+        height: Math.max(1, bottom - top),
+      };
+    }
+
+    function strokePath(ctx, points, color, width) {
+      if (points.length < 2) return;
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      for (let i = 1; i < points.length; i++) ctx.lineTo(points[i].x, points[i].y);
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+
+    function drawSeries() {
+      const { ctx, w, h, dpr } = setupCanvas(seriesCanvas);
+      ctx.clearRect(0, 0, w, h);
+      if (w < 8 || h < 8) return;
+
+      const plot = plotBox(w, h, dpr, PAD.series);
+      const n = model.generations;
+      const mapX = (i) => plot.left + (i / n) * plot.width;
+      const mapY = (v) => plot.top + (1 - clamp(v, 0, 1)) * plot.height;
+
+      ctx.font = Math.round(11 * dpr) + "px ui-sans-serif, system-ui, sans-serif";
+      ctx.fillStyle = "#8d8d96";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      for (const tick of [0, 0.5, 1]) {
+        const y = mapY(tick);
+        ctx.strokeStyle = "rgba(255,255,255,0.06)";
+        ctx.lineWidth = dpr;
+        ctx.beginPath();
+        ctx.moveTo(plot.left, y);
+        ctx.lineTo(plot.right, y);
+        ctx.stroke();
+        ctx.fillText(tick.toFixed(1), plot.left - 8 * dpr, y);
+      }
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      for (const tick of [0, Math.round(n / 2), n]) {
+        ctx.fillText(String(tick), mapX(tick), plot.bottom + 8 * dpr);
+      }
+
+      const guides = [];
+      if (model.regime.kind === "stable") guides.push(model.regime.points[0]);
+      if (model.regime.kind === "cycle" && model.regime.points.length <= 4) {
+        for (const level of model.regime.points) guides.push(level);
+      }
+      ctx.setLineDash([4 * dpr, 4 * dpr]);
+      ctx.strokeStyle = "rgba(226,182,87,0.45)";
+      ctx.lineWidth = dpr;
+      for (const level of guides) {
+        const y = mapY(level);
+        ctx.beginPath();
+        ctx.moveTo(plot.left, y);
+        ctx.lineTo(plot.right, y);
+        ctx.stroke();
+      }
+      ctx.setLineDash([]);
+
+      function collect(xs, end) {
+        const pts = [];
+        const last = Math.min(end, n);
+        for (let i = 0; i <= last; i++) {
+          if (!Number.isFinite(xs[i])) break;
+          pts.push({ x: mapX(i), y: mapY(xs[i]) });
+        }
+        return pts;
+      }
+
+      const partial = state.shown < n;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(plot.left, plot.top, plot.width, plot.height);
+      ctx.clip();
+
+      if (partial) {
+        if (model.compare) strokePath(ctx, collect(model.xs2, n), "rgba(126,182,255,0.2)", 1.5 * dpr);
+        strokePath(ctx, collect(model.xs, n), "rgba(226,182,87,0.22)", 1.5 * dpr);
+      }
+      const end = partial ? state.shown : n;
+      if (model.compare) strokePath(ctx, collect(model.xs2, end), "#7eb6ff", 1.75 * dpr);
+      strokePath(ctx, collect(model.xs, end), "#e2b657", 2 * dpr);
+      ctx.restore();
+
+      const head = clamp(state.shown, 0, n);
+      const x = model.xs[head];
+      if (Number.isFinite(x)) {
+        ctx.beginPath();
+        ctx.arc(mapX(head), mapY(x), 4 * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = "#fff8e8";
+        ctx.fill();
+      }
+      if (model.compare && Number.isFinite(model.xs2[head])) {
+        ctx.beginPath();
+        ctx.arc(mapX(head), mapY(model.xs2[head]), 3.2 * dpr, 0, Math.PI * 2);
+        ctx.fillStyle = "#d6e6ff";
+        ctx.fill();
+      }
+    }
+
+    function drawCobweb() {
+      const { ctx, w, h, dpr } = setupCanvas(cobwebCanvas);
+      ctx.clearRect(0, 0, w, h);
+      if (w < 8 || h < 8) return;
+
+      const plot = plotBox(w, h, dpr, PAD.cobweb);
+      const mapX = (v) => plot.left + clamp(v, 0, 1) * plot.width;
+      const mapY = (v) => plot.top + (1 - clamp(v, 0, 1)) * plot.height;
+
+      ctx.font = Math.round(11 * dpr) + "px ui-sans-serif, system-ui, sans-serif";
+      ctx.fillStyle = "#8d8d96";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      for (const tick of [0, 0.5, 1]) {
+        const y = mapY(tick);
+        ctx.strokeStyle = "rgba(255,255,255,0.06)";
+        ctx.lineWidth = dpr;
+        ctx.beginPath();
+        ctx.moveTo(plot.left, y);
+        ctx.lineTo(plot.right, y);
+        ctx.stroke();
+        ctx.fillText(tick.toFixed(1), plot.left - 6 * dpr, y);
+      }
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      for (const tick of [0, 0.5, 1]) {
+        ctx.fillText(tick.toFixed(1), mapX(tick), plot.bottom + 8 * dpr);
+      }
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(plot.left, plot.top, plot.width, plot.height);
+      ctx.clip();
+
+      ctx.beginPath();
+      for (let i = 0; i <= 200; i++) {
+        const x = i / 200;
+        const y = next(x, model.r);
+        const px = mapX(x);
+        const py = mapY(y);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = "#7eb6ff";
+      ctx.lineWidth = 1.75 * dpr;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(mapX(0), mapY(0));
+      ctx.lineTo(mapX(1), mapY(1));
+      ctx.strokeStyle = "#5c6372";
+      ctx.lineWidth = dpr;
+      ctx.stroke();
+
+      const steps = Math.min(32, state.shown);
+      const start = state.shown - steps;
+      if (steps > 0) {
+        let x = model.xs[start];
+        for (let s = 0; s < steps; s++) {
+          const y = model.xs[start + s + 1];
+          if (!Number.isFinite(x) || !Number.isFinite(y)) break;
+          const fade = steps === 1 ? 1 : s / (steps - 1);
+          const alpha = 0.28 + 0.72 * fade;
+          ctx.strokeStyle = "rgba(226,182,87," + alpha.toFixed(3) + ")";
+          ctx.lineWidth = 1.4 * dpr;
+          ctx.beginPath();
+          if (s === 0 && start === 0) ctx.moveTo(mapX(x), mapY(0));
+          else ctx.moveTo(mapX(x), mapY(x));
+          ctx.lineTo(mapX(x), mapY(y));
+          ctx.lineTo(mapX(y), mapY(y));
+          ctx.stroke();
+          x = y;
+        }
+      }
+      ctx.restore();
+    }
+
+    function buildBifurcation() {
+      const cols = 1400;
+      const rows = 520;
+      const counts = new Uint16Array(cols * rows);
+      let peak = 1;
+      for (let col = 0; col < cols; col++) {
+        const r = (col / (cols - 1)) * 4;
+        let x = 0.201;
+        for (let i = 0; i < 280; i++) x = next(x, r);
+        for (let i = 0; i < 160; i++) {
+          x = next(x, r);
+          if (x < 0 || x > 1) continue;
+          const row = rows - 1 - Math.floor(x * (rows - 1));
+          const idx = row * cols + col;
+          const v = counts[idx] + 1;
+          counts[idx] = v;
+          if (v > peak) peak = v;
+        }
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = cols;
+      canvas.height = rows;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const img = ctx.createImageData(cols, rows);
+      const data = img.data;
+      const logPeak = Math.log(1 + peak);
+      for (let i = 0; i < counts.length; i++) {
+        const o = i * 4;
+        const c = counts[i];
+        if (!c) {
+          data[o] = 14;
+          data[o + 1] = 15;
+          data[o + 2] = 18;
+          data[o + 3] = 255;
+          continue;
+        }
+        const t = Math.log(1 + c) / logPeak;
+        const light = Math.floor(48 + 207 * Math.pow(t, 0.5));
+        data[o] = light;
+        data[o + 1] = Math.floor(light * 0.76);
+        data[o + 2] = Math.floor(light * 0.38);
+        data[o + 3] = 255;
+      }
+      ctx.putImageData(img, 0, 0);
+      bifurImage = canvas;
+    }
+
+    function drawBifur() {
+      const { ctx, w, h, dpr } = setupCanvas(bifurCanvas);
+      ctx.clearRect(0, 0, w, h);
+      if (!bifurImage || w < 8 || h < 8) return;
+
+      const plot = plotBox(w, h, dpr, PAD.bifur);
+      ctx.drawImage(bifurImage, plot.left, plot.top, plot.width, plot.height);
+
+      ctx.font = Math.round(11 * dpr) + "px ui-sans-serif, system-ui, sans-serif";
+      ctx.fillStyle = "#8d8d96";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      for (const tick of [0, 0.5, 1]) {
+        const y = plot.top + (1 - tick) * plot.height;
+        ctx.fillText(tick.toFixed(1), plot.left - 8 * dpr, y);
+      }
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      for (const tick of [0, 1, 2, 3, 4]) {
+        const x = plot.left + (tick / 4) * plot.width;
+        ctx.fillText(String(tick), x, plot.bottom + 8 * dpr);
+      }
+
+      const px = plot.left + (model.r / 4) * plot.width;
+      ctx.beginPath();
+      ctx.moveTo(px, plot.top);
+      ctx.lineTo(px, plot.bottom);
+      ctx.strokeStyle = "rgba(255,255,255,0.7)";
+      ctx.lineWidth = Math.max(1, dpr);
+      ctx.stroke();
+
+      ctx.fillStyle = "#fff8e8";
+      for (const v of model.attractor) {
+        if (v < 0 || v > 1) continue;
+        const py = plot.top + (1 - v) * plot.height;
+        ctx.beginPath();
+        ctx.arc(px, py, 1.7 * dpr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function drawFrame(t) {
+      rafDraw = false;
+      if (!model) return;
+
+      if (state.playing) {
+        if (!lastT) {
+          lastT = t;
+        } else {
+          acc += t - lastT;
+          lastT = t;
+        }
+        const stepMs = msPerStep();
+        if (acc > stepMs * 40) acc = stepMs * 40;
+        while (acc >= stepMs && state.shown < model.generations) {
+          state.shown += 1;
+          acc -= stepMs;
+        }
+        if (state.shown >= model.generations) {
+          state.playing = false;
+          lastT = 0;
+          acc = 0;
+          updatePlayButton();
+        }
+      }
+
+      updateHud();
+      drawSeries();
+      drawCobweb();
+      if (bifurDirty) {
+        drawBifur();
+        bifurDirty = false;
+      }
+      if (state.playing) requestDraw();
+    }
+
+    function requestDraw() {
+      if (rafDraw) return;
+      rafDraw = true;
+      requestAnimationFrame(drawFrame);
+    }
+
+    function rFromEvent(ev) {
+      const bounds = bifurCanvas.getBoundingClientRect();
+      const width = bounds.width - PAD.bifur.l - PAD.bifur.r;
+      if (width <= 0) return Number(rRange.value);
+      const x = ev.clientX - bounds.left;
+      return clamp((x - PAD.bifur.l) / width, 0, 1) * 4;
+    }
+
+    const presetHost = document.getElementById("presets");
+    for (const preset of presets) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = preset.name;
+      btn.dataset.r = String(preset.r);
+      btn.dataset.x0 = String(preset.x0);
+      btn.addEventListener("click", () => {
+        const r = Math.round(preset.r * 1000) / 1000;
+        const x0 = Math.round(preset.x0 * 1000) / 1000;
+        rRange.value = String(r);
+        snapNumber(rNum, r, 3);
+        x0Range.value = String(x0);
+        snapNumber(x0Num, x0, 3);
+        onParamsChanged();
+      });
+      presetHost.appendChild(btn);
+    }
+
+    rRange.addEventListener("input", () => {
+      snapNumber(rNum, Number(rRange.value), 3);
+      onParamsChanged();
+    });
+    rNum.addEventListener("input", () => {
+      const r = Number(rNum.value);
+      if (!Number.isFinite(r)) return;
+      rRange.value = String(clamp(r, 0, 4));
+      onParamsChanged();
+    });
+    x0Range.addEventListener("input", () => {
+      snapNumber(x0Num, Number(x0Range.value), 3);
+      onParamsChanged();
+    });
+    x0Num.addEventListener("input", () => {
+      const x0 = Number(x0Num.value);
+      if (!Number.isFinite(x0)) return;
+      x0Range.value = String(clamp(x0, 0, 1));
+      onParamsChanged();
+    });
+    genRange.addEventListener("input", onParamsChanged);
+    compareInput.addEventListener("change", () => {
+      recompute();
+      requestDraw();
+    });
+    playBtn.addEventListener("click", togglePlay);
+    stepBtn.addEventListener("click", stepOnce);
+
+    bifurCanvas.addEventListener("pointerdown", (ev) => {
+      draggingBifur = true;
+      bifurCanvas.setPointerCapture(ev.pointerId);
+      assignR(rFromEvent(ev));
+    });
+    bifurCanvas.addEventListener("pointermove", (ev) => {
+      if (!draggingBifur) return;
+      assignR(rFromEvent(ev));
+    });
+    function endBifurDrag() { draggingBifur = false; }
+    bifurCanvas.addEventListener("pointerup", endBifurDrag);
+    bifurCanvas.addEventListener("pointercancel", endBifurDrag);
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.code !== "Space") return;
+      const tag = ev.target && ev.target.tagName;
+      if (tag === "INPUT" || tag === "BUTTON" || tag === "TEXTAREA") return;
+      ev.preventDefault();
+      togglePlay();
+    });
+
+    const observer = new ResizeObserver(() => {
+      bifurDirty = true;
+      requestDraw();
+    });
+    observer.observe(document.getElementById("seriesPlot"));
+    observer.observe(document.getElementById("cobwebPlot"));
+    observer.observe(document.getElementById("bifurPlot"));
+
+    buildBifurcation();
+    recompute();
+    updatePlayButton();
+    requestDraw();
+  </script>
+</body>
+</html>
