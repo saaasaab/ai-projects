@@ -1,0 +1,130 @@
+4 secondsLet's talk about space-filling curves.
+0:066 secondsThey are incredibly fun to animate, and they also give a chance to address a certain philosophical question.
+0:1111 secondsMath often deals with infinite quantities, sometimes so intimately that the very substance of a result only actually makes sense in an infinite world.
+0:2020 secondsSo the question is, how can these results ever be useful in a finite context?
+0:2626 secondsAs with all philosophizing, this is best left to discuss until after we look at the concrete case and the real math.
+0:3333 secondsSo I'll begin by laying down an application of something called a Hilbert curve, followed by a description of some of its origins in infinite math.
+0:4444 secondsLet's say you wanted to write some software that would enable people to see with their ears.
+0:4949 secondsIt would take in data from a camera, and then somehow translate that into a sound in a meaningful way.
+0:5656 secondsThe thought here is that brains are plastic enough to build an intuition from sight even when the raw data is scrambled into a different format.
+1:041 minute, 4 secondsI've left a few links in the description to studies to this effect.
+1:081 minute, 8 secondsTo make initial experiments easier, you might start by treating incoming images with a low resolution, maybe 256 by 256 pixels.
+1:171 minute, 17 secondsAnd to make my own animation efforts easier, let's represent one of these images with a square grid, each cell corresponding with a pixel.
+1:251 minute, 25 secondsOne approach to this sound-to-sight software would be to find a nice way to associate each one of those pixels with a unique frequency value.
+1:351 minute, 35 secondsThen when that pixel is brighter, the frequency associated with it would be played louder, and if the pixel were darker, the frequency would be quiet.
+1:431 minute, 43 secondsListening to all of the pixels all at once would then sound like a bunch of frequencies overlaid on top of one another, with dominant frequencies
+1:511 minute, 51 secondscorresponding to the brighter regions of the image sounding like some cacophonous mess until your brain learns to make sense out of the information it contains.
+2:012 minutes, 1 secondLet's temporarily set aside worries about whether or not this would actually work, and instead think about what function, from pixel space down to frequency space, gives this software the best chance of working.
+2:142 minutes, 14 secondsThe tricky part is that pixel space is two-dimensional, but frequency space is one-dimensional.
+2:212 minutes, 21 secondsYou could, of course, try doing this with a random mapping. After all, we're hoping that people's brains make sense out of pretty wonky data anyway.
+2:302 minutes, 30 secondsHowever, it might be nice to leverage some of the intuitions that a given human brain already has about sound.
+2:362 minutes, 36 secondsFor example, if we think in terms of the reverse mapping from frequency space to pixel space, frequencies that are close together should stay close together in the pixel space.
+2:472 minutes, 47 secondsThat way, even if an ear has a hard time distinguishing between two nearby frequencies, they will at least refer to the same basic point in space.
+2:572 minutes, 57 secondsTo ensure this happens, you could first describe a way to weave a line through each one of these pixels.
+3:043 minutes, 4 secondsThen if you fix each pixel to a spot on that line and unravel the whole thread to make it straight, you could interpret this line as a frequency space, and you have an association from pixels to frequencies.
+3:193 minutes, 19 secondsOne weaving method would be to just go one row at a time, alternating between left and right as it moves up that pixel space.
+3:273 minutes, 27 secondsThis is like a well-played game of Snake, so let's call this a Snake Curve.
+Chapter 2: Snake Curve
+3:323 minutes, 32 secondsWhen you tell your mathematician friend about this idea, she says, why not use a Hilbert curve? When you ask her what that is, she stumbles for a moment.
+3:413 minutes, 41 secondsSo it's not a curve, but an infinite family of curves.
+3:443 minutes, 44 secondsShe starts, well no, it's just one thing, but I need to tell you about a certain infinite family first.
+3:513 minutes, 51 secondsShe pulls out a piece of paper and starts explaining what she decides to call pseudo-Hilbert curves, for lack of a better term.
+3:583 minutes, 58 secondsFor an order-one pseudo-Hilbert curve, you divide a square into a 2x2 grid, and connect the center of the lower left quadrant to the center of the upper left, over to the upper right, and then down in the lower right.
+Chapter 3: Order 2 Pseudo-Hilbert Curve
+4:124 minutes, 12 secondsFor an order-two pseudo-Hilbert curve, rather than just going straight from one quadrant to another, we let our curve do a little work to fill out each quadrant while it does so.
+4:234 minutes, 23 secondsSpecifically, subdivide the square further into a 4x4 grid, and we have our curve trace out a miniature order-one pseudo-Hilbert curve inside each quadrant before it moves on to the next.
+4:354 minutes, 35 secondsIf we left those mini-curves oriented as they are, going from the end of the mini-curve in the lower left to the start of the mini-curve
+4:424 minutes, 42 secondsin the upper left requires an awkward jump, same deal with going from the upper right down to the lower right, so we flip the curves in the lower left and lower right to make that connection shorter.
+4:544 minutes, 54 secondsGoing from an order-two to an order-three pseudo-Hilbert curve is similar.
+Chapter 4: Order 3 Pseudo-Hilbert Curve
+4:594 minutes, 59 secondsYou divide the square into an 8x8 grid, then put an order-two pseudo-Hilbert curve in each quadrant, flip the lower left and lower right appropriately, and connect them all tip to tail.
+5:125 minutes, 12 secondsAnd the pattern continues like that for higher orders.
+5:225 minutes, 22 secondsFor the 256x256 pixel array, your mathematician friend explains, you would use an order-eight pseudo-Hilbert curve.
+Chapter 5: Order 8 Pseudo-Hilbert Curve
+5:315 minutes, 31 secondsAnd remember, defining a curve which weaves through each pixel is basically the same as defining a function from pixel space to frequency space, since you're associating each pixel with a point on the line.
+5:455 minutes, 45 secondsNow this is nice as a piece of art, but why would these pseudo-Hilbert curves be any better than just the snake curve? Well here's one very important reason.
+5:545 minutes, 54 secondsImagine that you go through with this project, you integrate the software with real cameras and headphones, and it works!
+6:016 minutes, 1 secondPeople around the world are using the device, building intuitions for vision via sound.
+6:066 minutes, 6 secondsWhat happens when you issue an upgrade that increases the resolution of the camera's image from 256x256 to 512x512?
+6:166 minutes, 16 secondsIf you were using the snake curve, as you transition to a higher resolution, many points on this frequency line would have to go to completely different parts of pixel space.
+6:276 minutes, 27 secondsFor example, let's follow a point about halfway along the frequency line.
+6:316 minutes, 31 secondsIt'll end up about halfway up the pixel space, no matter the resolution, but where it is left to right can differ wildly as you go from 256x256 up to 512x512.
+6:426 minutes, 42 secondsThis means everyone using your software would have to re-learn how to see with their ears, since the original intuitions of which points in space correspond to which frequencies no longer apply.
+6:546 minutes, 54 secondsHowever, with the Hilbert curve technique, as you increase the order of a pseudo-Hilbert curve, a given point on the line moves around less and less, it just approaches a more specific point in space.
+7:097 minutes, 9 secondsThat way, you've given your users the opportunity to fine-tune their intuitions, rather than re-learning everything.
+7:197 minutes, 19 secondsSo, for this sound-to-sight application, the Hilbert curve approach turns out to be exactly what you want.
+7:267 minutes, 26 secondsIn fact, given how specific the goal is, it seems almost weirdly perfect.
+7:327 minutes, 32 secondsSo you go back to your mathematician friend and ask her, what was the original motivation for defining one of these curves?
+7:397 minutes, 39 secondsShe explains that near the end of the 19th century, in the aftershock of Cantor's research on infinity, mathematicians were interested in finding a mapping from a one-dimensional
+7:497 minutes, 49 secondsline into two-dimensional space in such a way that the line runs through every single point in space.
+7:567 minutes, 56 secondsTo be clear, we're not talking about a finite bounded grid of pixels, like we had in the sound-to-sight application.
+8:028 minutes, 2 secondsThis is continuous space, which is very infinite, and the goal is to have a line which is as thin as can be and has zero area,
+8:118 minutes, 11 secondssomehow pass through every single one of those infinitely many points that makes up the infinite area of space.
+8:198 minutes, 19 secondsBefore 1890, a lot of people thought this was obviously impossible, but then Peano discovered the first of what would come to be known as space-filling curves.
+Chapter 6: Peano Curve 1890
+8:308 minutes, 30 secondsIn 1891, Hilbert followed with his own slightly simpler space-filling curve.
+8:358 minutes, 35 secondsTechnically, each one fills a square, not all of space, but I'll show you later on how once you filled a square with a line, filling all of space is not an issue.
+8:448 minutes, 44 secondsBy the way, mathematicians use the word curve to talk about a line running through space even if it has jagged corners.
+8:528 minutes, 52 secondsThis is especially counterintuitive terminology in the context of a space-filling curve, which in a sense consists of nothing but sharp corners.
+9:009 minutesA better name might be something like space-filling fractal, which some people do use, but hey, it's math, so we live with bad terminology.
+9:109 minutes, 10 secondsNone of the pseudo-Hilbert curves that you use to fill pixelated space would count as a space-filling curve, no matter how high the order.
+9:189 minutes, 18 secondsJust zoom in on one of the pixels.
+9:209 minutes, 20 secondsWhen this pixel is considered part of infinite, continuous space, the curve only passes through the tiniest zero-area slice of it, and it certainly doesn't hit every point.
+9:339 minutes, 33 secondsYour mathematician friend explains that an actual bonafide Hilbert curve is not any one of these pseudo-Hilbert curves. Instead it's the limit of all of them.
+9:439 minutes, 43 secondsDefining this limit rigorously is delicate.
+9:479 minutes, 47 secondsYou first have to formalize what these curves are as functions, specifically functions which take in a single number somewhere between 0 and 1 as their input, and output a pair of numbers.
+Chapter 7: curves are functions
+9:599 minutes, 59 secondsThis input can be thought of as a point on the line, and the output can be thought of as coordinates in 2D space.
+10:0510 minutes, 5 secondsBut in principle it's just an association between a single number and pairs of numbers.
+10:1110 minutes, 11 secondsFor example, an order-2 pseudo-Hilbert curve as a function maps the input 0.3 to the output pair 0.125, 0.75.
+10:2210 minutes, 22 secondsAn order-3 pseudo-Hilbert curve maps that same input 0.3 to the output pair 0.0758, 0.6875.
+10:3310 minutes, 33 secondsNow the core property that makes a function like this a curve, and not just any ol' association between single numbers and pairs of numbers, is continuity.
+Chapter 8: Input Space
+10:4310 minutes, 43 secondsThe intuition behind continuity is that you don't want the output of your function to suddenly jump at any point when the input is only changing smoothly.
+10:5210 minutes, 52 secondsAnd the way this is made rigorous in math is actually pretty clever, and fully appreciating space-filling curves requires digesting the formal idea
+11:0211 minutes, 2 secondsof continuity, so it's definitely worth taking a brief side-step to go over it now.
+11:0811 minutes, 8 secondsConsider a particular input point, a, and the corresponding output of the function, b.
+11:1511 minutes, 15 secondsDraw a circle centered around a, and look at all the other input points inside that circle, and consider where the function takes all those points in the output space.
+11:2711 minutes, 27 secondsNow draw the smallest circle you can centered at b that contains those outputs.
+11:3311 minutes, 33 secondsDifferent choices for the size of the input circle might result in larger or smaller circles in the output space.
+11:4011 minutes, 40 secondsBut notice what happens when we go through this process at a point where the function jumps, drawing a circle around a,
+11:4811 minutes, 48 secondsand looking at the input points within the circle, seeing where they map, and drawing the smallest possible circle centered at b containing those points.
+11:5811 minutes, 58 secondsNo matter how small the circle around a, the corresponding circle around b just cannot be smaller than that jump.
+12:0712 minutes, 7 secondsFor this reason, we say that the function is discontinuous at a if there's any lower bound on the size of this circle that surrounds b.
+12:1712 minutes, 17 secondsIf the circle around b can be made as small as you want, with sufficiently small choices for circles around a, you say that the function is continuous at a.
+12:2712 minutes, 27 secondsA function as a whole is called continuous if it's continuous at every possible input point.
+12:3212 minutes, 32 secondsNow with that as a formal definition of curves, you're ready to define what an actual Hilbert curve is.
+12:4012 minutes, 40 secondsDoing this relies on a wonderful property of the sequence of pseudo-Hilbert curves, which should feel familiar.
+12:4712 minutes, 47 secondsTake a given input point, like 0.3, and apply each successive pseudo-Hilbert curve function to this point.
+12:5512 minutes, 55 secondsThe corresponding outputs, as we increase the order of the curve, approaches some particular point in space.
+13:0213 minutes, 2 secondsIt doesn't matter what input you start with, this sequence of outputs you get by applying each successive pseudo-Hilbert curve to this point always stabilizes and approaches some particular point in 2D space.
+13:1513 minutes, 15 secondsThis is absolutely not true, by the way, for snake curves, or for that matter most sequences of curves filling pixelated space of higher and higher resolutions.
+13:2413 minutes, 24 secondsThe outputs associated with a given input become wildly erratic as the resolution increases, always jumping from left to right, and never actually approaching anything.
+13:3513 minutes, 35 secondsNow because of this property, we can define a Hilbert curve function like this.
+13:4113 minutes, 41 secondsFor a given input value between 0 and 1, consider the sequence of points in 2D space you get by applying each successive pseudo-Hilbert curve function at that point.
+13:5113 minutes, 51 secondsThe output of the Hilbert curve function evaluated on this input is just defined to be the limit of those points.
+14:0014 minutesBecause the sequence of pseudo-Hilbert curve outputs always converges no matter what input you start with, this is actually a well-defined function in a way that it never could have been had we used snake curves.
+14:1314 minutes, 13 secondsNow I'm not going to go through the proof for why this gives a space-filling curve, but let's at least see what needs to be proved.
+14:1914 minutes, 19 secondsFirst, verify that this is a well-defined function by proving that the outputs of the pseudo-Hilbert curve functions really do converge the way I'm telling you they do.
+14:2914 minutes, 29 secondsSecond, show that this function gives a curve, meaning it's continuous.
+14:3514 minutes, 35 secondsThird, and most important, show that it fills space, in the sense that every single point in the unit square is an output of this function.
+14:4414 minutes, 44 secondsI really do encourage anyone watching this to take a stab at each one of these. Spoiler alert, all three of these facts turn out to be true.
+14:5314 minutes, 53 secondsYou can extend this to a curve that fills all of space just by tiling space with squares and then chaining a bunch of Hilbert curves together
+15:0115 minutes, 1 secondin a spiraling pattern of tiles, connecting the end of one tile to the start of a new tile with an added little stretch of line if you need to.
+15:0915 minutes, 9 secondsYou can think of the first tile as coming from the interval from 0 to 1, the second tile as coming from the interval from 1 to 2, and so on,
+15:1915 minutes, 19 secondsso the entire positive real number line is getting mapped into all of 2D space. Take a moment to let that fact sink in.
+15:2715 minutes, 27 secondsA line, the platonic form of thinness itself, can wander through an infinitely extending and richly dense space and hit every single point.
+15:4315 minutes, 43 secondsNotice, the core property that made pseudo-Hilbert curves useful in both the sound-to-sight application and in their infinite origins is that points on the curve move around less and less as you increase the order of those curves.
+15:5815 minutes, 58 secondsWhile translating images to sound, this was useful because it means upgrading to higher resolutions doesn't require retraining your senses all over again.
+16:0716 minutes, 7 secondsFor mathematicians interested in filling continuous space, this property is what ensured that talking about the limit of a sequence of curves was a meaningful thing to do.
+16:1916 minutes, 19 secondsAnd this connection here between the infinite and finite worlds seems to be more of a rule in math than an exception.
+16:2616 minutes, 26 secondsAnother example that several astute commenters on the Inventing Math video pointed out is the connection between the divergent sum of all powers of 2 and the way that the number of 1 is represented in computers with bits.
+16:3916 minutes, 39 secondsIt's not so much that the infinite result is directly useful, but instead the same patterns and constructs that are used to define and
+16:4816 minutes, 48 secondsprove infinite facts have finite analogs, and these finite analogs are directly useful. But the connection is often deeper than a mere analogy.
+16:5816 minutes, 58 secondsMany theorems about an infinite object are often equivalent to some theorem regarding a family of finite objects.
+17:0617 minutes, 6 secondsFor example, if during your sound-to-sight project you were to sit down and really formalize what it means for your curve to stay stable as
+Chapter 9: Sequence of curves is stable # existence of limit curve
+17:1417 minutes, 14 secondsyou increase camera resolution, you would end up effectively writing the definition of what it means for a sequence of curves to have a limit.
+17:2317 minutes, 23 secondsIn fact, a statement about some infinite object, whether that's a sequence or a fractal, can usually be viewed as a particularly clean way to encapsulate a truth about a family of finite objects.
+17:3717 minutes, 37 secondsThe lesson to take away here is that even when a statement seems very far removed from reality, you should always be willing to look under the hood and at the nuts and bolts of what's really being said.
+17:4817 minutes, 48 secondsWho knows, you might find insights for representing numbers from divergent sums, or for seeing with your ears from filling space.

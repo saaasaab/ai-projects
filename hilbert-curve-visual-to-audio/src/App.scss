@@ -1,0 +1,224 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  background: #0b0d12;
+  color: #e8e6e3;
+  font-family: 'IBM Plex Sans', sans-serif;
+  line-height: 1.45;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.appShell {
+  padding: 28px 32px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 1280px;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 46rem;
+}
+
+.kicker {
+  color: #58c4dc;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+h1 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: clamp(2.1rem, 4vw, 3.4rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: #fff6c8;
+}
+
+.lede {
+  color: #b8bcc6;
+  max-width: 42rem;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #12151c;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.stage canvas {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  background: #07080c;
+}
+
+.stageHint {
+  color: #8b909a;
+  font-size: 0.9rem;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: #12151c;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.controlBlock,
+.slider,
+.check,
+.spectrum,
+.stability {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9aa0ab;
+}
+
+.label em {
+  font-style: normal;
+  color: #58c4dc;
+}
+
+.playButton {
+  background: #ffe600;
+  color: #141414;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-weight: 600;
+}
+
+.playButton:hover {
+  background: #fff36a;
+}
+
+.sourceLabel {
+  color: #8b909a;
+  font-size: 0.85rem;
+}
+
+.segment,
+.fileRow,
+.presetGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.segment button,
+.presetGrid button,
+.fileRow button {
+  background: #1c212c;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 8px 12px;
+}
+
+.segment button.isOn,
+.presetGrid button.isOn {
+  background: #ffe600;
+  color: #141414;
+  border-color: #ffe600;
+}
+
+.slider input[type='range'] {
+  width: 100%;
+  accent-color: #ffe600;
+}
+
+.check {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: #c5c8d0;
+}
+
+.spectrumHeader {
+  display: flex;
+  justify-content: space-between;
+  color: #9aa0ab;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+.spectrum canvas {
+  width: 100%;
+  border-radius: 8px;
+  background: #10131a;
+}
+
+.stabilityCopy {
+  color: #b8bcc6;
+  font-size: 0.92rem;
+}
+
+.stability canvas {
+  width: 100%;
+}
+
+.stabilityLabels {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  color: #8b909a;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .appShell {
+    padding: 20px 16px 40px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
