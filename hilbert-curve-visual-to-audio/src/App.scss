@@ -195,23 +195,7 @@ h1 {
   background: #10131a;
 }
 
-.stabilityCopy {
-  color: #b8bcc6;
-  font-size: 0.92rem;
-}
 
-.stability canvas {
-  width: 100%;
-}
-
-.stabilityLabels {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
-  color: #8b909a;
-  font-size: 0.75rem;
-  text-align: center;
-}
 
 @media (max-width: 900px) {
   .appShell {

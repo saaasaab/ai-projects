@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, type PointerEvent } from 'react';
-import { frequencyForIndex } from '../lib/audio';
+import { frequencyForIndex, octaveBandForFrequency } from '../lib/audio';
 import { drawBounce, type BounceState } from '../lib/bounce';
 import { d2xy, xy2d } from '../lib/curves';
 import { lumaToImageData } from '../lib/image';
@@ -157,7 +157,8 @@ export function Stage() {
   }
   if (hoverD != null) {
     const freq = frequencyForIndex(hoverD, count);
-    hoverLabel = `Pixel ${hoverD + 1} / ${count}  ·  ${freq.toFixed(0)} Hz`;
+    const [low, high] = octaveBandForFrequency(freq);
+    hoverLabel = `Pixel ${hoverD + 1} / ${count}  ·  ${freq.toFixed(1)} Hz  ·  octave ${low.toFixed(0)}–${high.toFixed(0)}`;
   }
 
   return (

@@ -2,7 +2,6 @@ import { useRef } from 'react';
 import { PRESETS } from '../lib/image';
 import { usePlayer } from '../context/PlayerContext';
 import { Spectrum } from './Spectrum';
-import { StabilityDemo } from './StabilityDemo';
 
 export function Controls() {
   const fileRef = useRef<HTMLInputElement | null>(null);
@@ -161,7 +160,6 @@ export function Controls() {
         </div>
       </div>
 
-      <StabilityDemo />
     </aside>
   );
 }

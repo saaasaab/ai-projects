@@ -28,9 +28,9 @@ export function Player() {
         <p className="kicker">Space-filling curves</p>
         <h1>See with your ears</h1>
         <p className="lede">
-          Each pixel is a unique frequency. Brightness is loudness. A Hilbert curve weaves the 2D
-          image onto a 1D frequency line so nearby pitches stay nearby in space, and a sharper camera
-          only fine-tunes what you already learned.
+          Each pixel has its own pitch, from 220 Hz to 14080 Hz. The same number of pitches sit in
+          each octave: as many between 220 and 440 as between 440 and 880, and on up. Loudness follows
+          how much the pixel changed, and a pitch fades out when its pixel stops changing.
         </p>
       </header>
       <div className="layout">
